@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chat</title>
+<link rel="stylesheet" href="css/style.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+<div id="app">
+  <div id="auth" class="modal">
+    <div class="card">
+      <div class="tabs"><button id="loginTab" class="active">Login</button><button id="signupTab">Sign Up</button></div>
+      <div class="body">
+        <div id="authError" class="error" style="display:none"></div>
+        <form id="loginForm"><input type="email" name="email" placeholder="Email" required><input type="password" name="password" placeholder="Password" required><button type="submit">Login</button></form>
+        <form id="signupForm" style="display:none"><input type="text" name="full_name" placeholder="Full name" required><input type="email" name="email" placeholder="Email" required><input type="password" name="password" placeholder="Password" required minlength="6"><button type="submit">Create Account</button></form>
+      </div>
+    </div>
+  </div>
+  <div id="chat" class="chat hidden">
+    <aside class="sidebar">
+      <div class="top"><input id="searchInput" placeholder="Search users"><button id="newChatBtn"><i class="fas fa-plus"></i></button></div>
+      <div id="conversations" class="list"></div>
+    </aside>
+    <main class="main">
+      <header class="header"><div class="peer"><div id="peerAvatar" class="avatar"></div><div><div id="peerName" class="name"></div><div id="peerStatus" class="status">Online</div></div></div><div class="actions"><button id="backBtn" class="mobile-only"><i class="fas fa-arrow-left"></i></button></div></header>
+      <section id="messages" class="messages"></section>
+      <footer class="composer"><button id="emojiBtn">😊</button><input id="messageInput" placeholder="Type a message"><input type="file" id="attachmentInput" style="display:none" accept=".pdf,.jpg,.jpeg,.png,.doc,.docx"><button id="attachBtn"><i class="fas fa-paperclip"></i></button><button id="sendBtn"><i class="fas fa-paper-plane"></i></button></footer>
+    </main>
+  </div>
+  <div id="toast" class="toast"></div>
+</div>
+<script>window.API_BASE='https://www.soilcalcify.com/backend/api';</script>
+<script src="js/auth.js"></script>
+<script src="js/chat.js"></script>
+<script src="js/messages.js"></script>
+<script src="js/ui.js"></script>
+</body>
+</html>
